@@ -44,9 +44,9 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
         with:
           tagName: v__VERSION__
-          releaseName: Pake UI v__VERSION__
+          releaseName: Pane v__VERSION__
           releaseBody: |
-            下载 setup.exe 安装或覆盖安装。已经安装的 Pake UI 会在启动时检查更新。
+            下载 setup.exe 安装或覆盖安装。已经安装的 Pane 会在启动时检查更新。
           releaseDraft: false
           prerelease: false
           updaterJsonPreferNsis: true

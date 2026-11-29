@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, Link2, SearchX } from "lucide-react";
 import type { Bootstrap, GalleryApp } from "../types";
 import { CATEGORY_LABELS } from "../types";
-import { GALLERY_ICONS } from "../lib/gallery-icons";
+import { GALLERY_ICON_FIT, GALLERY_ICONS } from "../lib/gallery-icons";
 import { AppIcon } from "./Common";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,11 +23,13 @@ export function CreatePage({
   onCreateUrl,
   onPickRecipe,
   busy,
+  iconSize,
 }: {
   boot: Bootstrap;
   onCreateUrl: (url: string) => void;
   onPickRecipe: (recipe: GalleryApp) => void;
   busy: boolean;
+  iconSize: number;
 }) {
   const [text, setText] = useState("");
   const [category, setCategory] = useState("all");
@@ -56,7 +58,7 @@ export function CreatePage({
   return (
     <>
       <form
-        className="mt-5"
+        className="mt-3"
         onSubmit={(event) => {
           event.preventDefault();
           const trimmed = text.trim();
@@ -64,11 +66,11 @@ export function CreatePage({
         }}
       >
         <div className="relative">
-          <Link2 className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" />
+          <Link2 className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             autoFocus
             aria-label="粘贴网址或搜索应用"
-            className="h-12 rounded-xl bg-card pl-11 pr-14 text-[15px] sm:h-12 sm:text-[15px] [&>input]:h-full [&>input]:leading-[3rem]"
+            className="h-11 rounded-xl bg-card pl-9 pr-10 text-[13px] sm:h-11 sm:text-[13px] [&>input]:h-full [&>input]:leading-[2.75rem]"
             onChange={(event) => setText(event.target.value)}
             placeholder="粘贴网址或搜索下面应用开始创建"
             spellCheck={false}
@@ -77,7 +79,7 @@ export function CreatePage({
           {isUrl ? (
             <Button
               aria-label="创建应用"
-              className="absolute right-2 top-1/2 size-8 -translate-y-1/2 rounded-lg"
+              className="absolute right-1.5 top-1/2 size-7 -translate-y-1/2 rounded-md"
               disabled={busy}
               loading={busy}
               size="icon-sm"
@@ -89,13 +91,13 @@ export function CreatePage({
         </div>
       </form>
 
-      <div className="mb-4 mt-4 flex flex-wrap gap-1.5">
+      <div className="mb-4 mt-2.5 flex flex-wrap gap-1.5">
         {categories.map((item) => {
           const active = category === item;
           return (
             <button
               aria-pressed={active}
-              className={`h-8 rounded-full px-3.5 text-sm font-medium transition-colors ${
+              className={`h-6 rounded-full px-2.5 text-[12px] font-medium transition-colors ${
                 active
                   ? "bg-primary text-primary-foreground"
                   : "bg-secondary text-muted-foreground hover:text-foreground"
@@ -118,23 +120,28 @@ export function CreatePage({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-5">
+        <div
+          className="grid gap-x-2 gap-y-4"
+          style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${iconSize + 24}px, 1fr))` }}
+        >
           {filtered.map((recipe) => {
             const name = localized(recipe.name);
             return (
               <button
-                className="group flex w-full flex-col items-center gap-2 rounded-2xl px-2 py-3 text-center transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group flex w-full flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-center transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 key={recipe.id}
                 onClick={() => onPickRecipe(recipe)}
                 type="button"
               >
                 <AppIcon
+                  fit={GALLERY_ICON_FIT[recipe.id] ?? "cover"}
+                  inset={Math.round(iconSize / 6)}
                   name={name}
-                  radius={24}
-                  size={96}
+                  radius={Math.round(iconSize * 0.24)}
+                  size={iconSize}
                   src={GALLERY_ICONS[recipe.id] ?? recipe.icon}
                 />
-                <span className="w-full truncate text-sm leading-5 text-foreground">
+                <span className="w-full truncate text-[12px] leading-4 text-foreground">
                   {name}
                 </span>
               </button>

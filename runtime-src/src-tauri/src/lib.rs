@@ -347,7 +347,12 @@ pub fn run_app() {
             // Prevent flickering on the first open.
             // Exclude FULLSCREEN so a prior --fullscreen build's persisted state
             // doesn't force fullscreen on a rebuild without --fullscreen.
-            StateFlags::all() & !StateFlags::VISIBLE & !StateFlags::FULLSCREEN
+            // Exclude DECORATIONS: the window frame comes from pake.json, so a
+            // remembered frame would override a changed hide_window_decorations.
+            StateFlags::all()
+                & !StateFlags::VISIBLE
+                & !StateFlags::FULLSCREEN
+                & !StateFlags::DECORATIONS
         })
         // A popup a page opened is sized by that page, every time.
         .with_filter(|label| !label.starts_with(app::window::POPUP_WINDOW_LABEL_PREFIX))

@@ -1,5 +1,13 @@
 import { type ReactNode } from "react";
-import { ArrowLeft, FileDown, FolderOpen, Info, MoreHorizontal, RefreshCw } from "lucide-react";
+import {
+  ArrowLeft,
+  FileDown,
+  FolderOpen,
+  Info,
+  MoreHorizontal,
+  RefreshCw,
+  SlidersHorizontal,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "@/components/ui/menu";
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
@@ -19,7 +27,7 @@ function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium",
+        "inline-flex h-5 items-center gap-1 rounded-full px-2 text-[11px] font-medium",
         tone === "green"
           ? "bg-emerald-600/10 text-emerald-700"
           : "bg-amber-500/15 text-amber-800",
@@ -28,7 +36,7 @@ function StatusPill({
       {dot ? (
         <span
           className={cn(
-            "size-1.5 rounded-full",
+            "size-1 rounded-full",
             tone === "green" ? "bg-emerald-600" : "bg-amber-500",
           )}
         />
@@ -42,12 +50,12 @@ export function TopBar({
   view,
   editing,
   desktop,
-  runtimeVersion,
   updateVersion,
   onNavigate,
   onBack,
   onImport,
   onOpenFolder,
+  onAppearance,
   onAbout,
   onUpdate,
   onCheckUpdate,
@@ -55,33 +63,32 @@ export function TopBar({
   view: View;
   editing: boolean;
   desktop: boolean;
-  runtimeVersion: string;
   updateVersion?: string;
   onNavigate: (view: View) => void;
   onBack: () => void;
   onImport: () => void;
   onOpenFolder: () => void;
+  onAppearance: () => void;
   onAbout: () => void;
   onUpdate: () => void;
   onCheckUpdate: () => void;
 }) {
   return (
-    <header className="shrink-0 pt-6">
-      <div className="mx-auto flex w-full max-w-[860px] flex-col gap-2 px-8">
+    <header className="shrink-0 pt-4">
+      <div className="mx-auto flex w-full flex-col gap-1 px-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-heading text-[30px] font-bold leading-none tracking-tight text-foreground">
-                Pake
+            <div className="flex flex-wrap items-center gap-1.5">
+              <h1 className="font-heading text-[24px] font-semibold leading-none tracking-tight text-foreground">
+                Pane
               </h1>
               <StatusPill dot tone={desktop ? "green" : "amber"}>
                 {desktop ? "本地运行" : "预览模式"}
               </StatusPill>
-              <StatusPill tone="green">运行时 {runtimeVersion}</StatusPill>
               {updateVersion ? (
                 <button
                   aria-label={`更新到 ${updateVersion}`}
-                  className="inline-flex h-7 items-center rounded-full bg-emerald-600/10 px-3 text-[13px] font-medium text-emerald-700 transition-colors hover:bg-emerald-600/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+                  className="inline-flex h-5 items-center rounded-full bg-emerald-600/10 px-2 text-[11px] font-medium text-emerald-700 transition-colors hover:bg-emerald-600/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
                   onClick={onUpdate}
                   type="button"
                 >
@@ -89,7 +96,7 @@ export function TopBar({
                 </button>
               ) : null}
             </div>
-            <p className="text-sm leading-5 text-muted-foreground">
+            <p className="text-[12px] leading-4 text-muted-foreground">
               把任意网页变成 Windows 应用
             </p>
           </div>
@@ -107,7 +114,7 @@ export function TopBar({
               </Button>
             ) : null}
 
-            <SegmentedControl size="lg">
+            <SegmentedControl size="sm">
               <SegmentedControlItem
                 aria-current={view === "create" ? "page" : undefined}
                 onClick={() => onNavigate("create")}
@@ -149,6 +156,10 @@ export function TopBar({
                   检查更新
                 </MenuItem>
                 <MenuSeparator />
+                <MenuItem onClick={onAppearance}>
+                  <SlidersHorizontal />
+                  外观设置
+                </MenuItem>
                 <MenuItem onClick={onAbout}>
                   <Info />
                   关于与开源许可

@@ -550,7 +550,7 @@ fn write_uninstall_entry(id: &str, name: &str, dir: &Path, exe: &Path) -> Result
         .map_err(|error| error.to_string())?;
     key.set_value("DisplayVersion", &"1.0.0")
         .map_err(|error| error.to_string())?;
-    key.set_value("Publisher", &"Pake UI")
+    key.set_value("Publisher", &"Pane")
         .map_err(|error| error.to_string())?;
     key.set_value("InstallLocation", &dir.to_string_lossy().to_string())
         .map_err(|error| error.to_string())?;

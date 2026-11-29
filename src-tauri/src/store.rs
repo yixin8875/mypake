@@ -1,4 +1,4 @@
-use crate::model::AppRecord;
+use crate::model::{AppRecord, UiPrefs};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -46,6 +46,32 @@ pub fn data_dir() -> PathBuf {
 
 pub fn store_path() -> PathBuf {
     data_dir().join("apps.json")
+}
+
+pub fn prefs_path() -> PathBuf {
+    data_dir().join("prefs.json")
+}
+
+pub fn load_prefs() -> UiPrefs {
+    let Ok(contents) = std::fs::read_to_string(prefs_path()) else {
+        return UiPrefs::default();
+    };
+    serde_json::from_str::<UiPrefs>(&contents)
+        .map(UiPrefs::clamped)
+        .unwrap_or_default()
+}
+
+pub fn save_prefs(prefs: &UiPrefs) -> Result<(), String> {
+    let dir = data_dir();
+    std::fs::create_dir_all(&dir).map_err(|error| format!("无法创建数据目录：{error}"))?;
+    let json = serde_json::to_string_pretty(prefs).map_err(|error| error.to_string())?;
+    let target = prefs_path();
+    let tmp = target.with_extension("json.tmp");
+    std::fs::write(&tmp, json).map_err(|error| format!("无法写入 prefs.json：{error}"))?;
+    if target.exists() {
+        std::fs::remove_file(&target).map_err(|error| format!("无法替换 prefs.json：{error}"))?;
+    }
+    std::fs::rename(&tmp, &target).map_err(|error| format!("无法保存 prefs.json：{error}"))
 }
 
 pub fn load() -> StoreFile {

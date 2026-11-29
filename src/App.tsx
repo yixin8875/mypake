@@ -1,15 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ExternalLink, Info } from "lucide-react";
-import { bootstrap, fetchSiteInfo, isTauri, openAppsFolder } from "./api";
+import { bootstrap, fetchSiteInfo, isTauri, openAppsFolder, savePrefs } from "./api";
 import { checkForUpdate, installUpdate, restartApp, type UpdateInfo } from "./lib/updates";
-import type { AppDraft, AppRecord, Bootstrap, GalleryApp, Settings } from "./types";
+import {
+  DEFAULT_UI_PREFS,
+  type AppDraft,
+  type AppRecord,
+  type Bootstrap,
+  type GalleryApp,
+  type Settings,
+  type UiPrefs,
+} from "./types";
 import { AppEditor } from "./components/AppEditor";
 import { AppsPage } from "./components/AppsPage";
 import { ToastKind } from "./components/Common";
 import { CreatePage } from "./components/CreatePage";
 import { ImportFlow } from "./components/ImportFlow";
 import { TopBar, type View } from "./components/TopBar";
+import { UiSettingsDialog } from "./components/UiSettingsDialog";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -49,7 +58,11 @@ export default function App() {
   const [apps, setApps] = useState<AppRecord[]>([]);
   const [view, setView] = useState<View>("create");
   const [editor, setEditor] = useState<EditorState | null>(null);
+  const [editorDirty, setEditorDirty] = useState(false);
+  const [exitGuard, setExitGuard] = useState<{ run: () => void } | null>(null);
   const [about, setAbout] = useState(false);
+  const [appearance, setAppearance] = useState(false);
+  const [prefs, setPrefs] = useState<UiPrefs>(DEFAULT_UI_PREFS);
   const [urlBusy, setUrlBusy] = useState(false);
   const [update, setUpdate] = useState<UpdateInfo | null>(null);
   const [updateOpen, setUpdateOpen] = useState(false);
@@ -65,6 +78,7 @@ export default function App() {
       .then((data) => {
         setBoot(data);
         setApps(data.apps);
+        setPrefs(data.prefs ?? DEFAULT_UI_PREFS);
       })
       .catch((error) => setBootError(String(error)));
   }, []);
@@ -198,6 +212,7 @@ export default function App() {
   };
 
   const editApp = (record: AppRecord) => {
+    setEditorDirty(false);
     setEditor({
       record,
       draft: {
@@ -217,6 +232,7 @@ export default function App() {
       const exists = current.some((item) => item.id === app.id);
       return exists ? current.map((item) => (item.id === app.id ? app : item)) : [...current, app];
     });
+    setEditorDirty(false);
     setEditor(null);
     setView("apps");
   };
@@ -226,22 +242,40 @@ export default function App() {
     setView("apps");
   };
 
+  const applyPrefs = (next: UiPrefs) => {
+    setPrefs(next);
+    savePrefs(next)
+      .then((saved) => setPrefs(saved))
+      .catch((error) => notify(`无法保存外观设置：${String(error)}`, "error"));
+  };
+
+  const leaveEditor = (action: () => void) => {
+    const run = () => {
+      setEditorDirty(false);
+      setEditor(null);
+      action();
+    };
+    if (editor && editorDirty) {
+      setExitGuard({ run });
+      return;
+    }
+    run();
+  };
+
   const navigate = (next: View) => {
-    setEditor(null);
-    setView(next);
+    leaveEditor(() => setView(next));
   };
 
   const backFromEditor = () => {
     const wasEditing = Boolean(editor?.record);
-    setEditor(null);
-    setView(wasEditing ? "apps" : "create");
+    leaveEditor(() => setView(wasEditing ? "apps" : "create"));
   };
 
   if (bootError) {
     return (
       <div className="flex h-full items-center justify-center p-8">
         <div className="w-full max-w-md rounded-2xl bg-card p-8 text-center shadow-xs/5">
-          <div className="mb-2 font-heading text-lg font-semibold">Pake UI 启动失败</div>
+          <div className="mb-2 font-heading text-lg font-semibold">Pane 启动失败</div>
           <p className="break-words text-sm text-muted-foreground">{bootError}</p>
         </div>
       </div>
@@ -252,7 +286,7 @@ export default function App() {
     return (
       <div className="flex h-full items-center justify-center gap-3 text-sm text-muted-foreground">
         <Spinner className="size-4" />
-        正在准备 Pake UI…
+        正在准备 Pane…
       </div>
     );
   }
@@ -264,6 +298,7 @@ export default function App() {
           desktop={isTauri()}
           editing={Boolean(editor)}
           onAbout={() => setAbout(true)}
+          onAppearance={() => setAppearance(true)}
           onBack={backFromEditor}
           onCheckUpdate={checkNow}
           onImport={() => navigate("import")}
@@ -272,13 +307,12 @@ export default function App() {
             openAppsFolder().catch((error) => notify(String(error), "error"));
           }}
           onUpdate={openUpdateDialog}
-          runtimeVersion={boot.runtimeVersion}
           updateVersion={updatePhase === "ready" ? undefined : update?.version}
           view={view}
         />
 
         <main className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto flex w-full max-w-[860px] flex-col px-8 pb-20 pt-2">
+          <div className="mx-auto flex w-full flex-col px-5 pb-16 pt-1">
             {!isTauri() ? (
               <div className="mb-4 flex items-start gap-2 rounded-xl bg-secondary px-3.5 py-2.5 text-xs leading-5 text-muted-foreground">
                 <Info className="mt-0.5 size-3.5 shrink-0" />
@@ -291,12 +325,14 @@ export default function App() {
                 boot={boot}
                 initial={editor}
                 notify={notify}
+                onDirtyChange={setEditorDirty}
                 onSaved={handleSaved}
               />
             ) : view === "create" ? (
               <CreatePage
                 boot={boot}
                 busy={urlBusy}
+                iconSize={prefs.iconSize}
                 onCreateUrl={createFromUrl}
                 onPickRecipe={openRecipe}
               />
@@ -332,7 +368,7 @@ export default function App() {
             </DialogTitle>
             <div className="text-sm text-muted-foreground">
               {updatePhase === "ready"
-                ? "重启 Pake UI 后生效。"
+                ? "重启 Pane 后生效。"
                 : update
                   ? `当前版本 v${update.currentVersion}，更新从 GitHub Releases 获取。`
                   : ""}
@@ -407,7 +443,7 @@ export default function App() {
       <Dialog onOpenChange={setAbout} open={about}>
         <DialogPopup className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Pake UI</DialogTitle>
+            <DialogTitle>Pane</DialogTitle>
             <div className="text-sm text-muted-foreground">把任何网页变成轻量桌面应用。</div>
           </DialogHeader>
           <DialogPanel>
@@ -450,13 +486,48 @@ export default function App() {
             <p className="mt-6 flex gap-2 rounded-xl bg-secondary p-3 text-xs leading-5 text-muted-foreground">
               <Info className="mt-0.5 size-3.5 shrink-0" />
               <span>
-                Pake UI 是一个开源桌面端，使用 tw93/Pake 的运行时模板生成应用，按 GPL-3.0-or-later
+                Pane 是一个开源桌面端，使用 tw93/Pake 的运行时模板生成应用，按 GPL-3.0-or-later
                 分发。“Pake”名称与商标归原作者所有。付费版的授权与支付功能不包含在本项目中。
               </span>
             </p>
           </DialogPanel>
           <DialogFooter>
             <DialogClose render={<Button />}>知道了</DialogClose>
+          </DialogFooter>
+        </DialogPopup>
+      </Dialog>
+
+      <UiSettingsDialog
+        onChange={applyPrefs}
+        onOpenChange={setAppearance}
+        open={appearance}
+        prefs={prefs}
+      />
+
+      <Dialog
+        onOpenChange={(open) => {
+          if (!open) setExitGuard(null);
+        }}
+        open={exitGuard !== null}
+      >
+        <DialogPopup className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>放弃未保存的修改？</DialogTitle>
+            <div className="text-sm text-muted-foreground">
+              离开编辑器后，本次修改不会保存，应用也不会重新生成。
+            </div>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button variant="secondary" />}>继续编辑</DialogClose>
+            <Button
+              onClick={() => {
+                const run = exitGuard?.run;
+                setExitGuard(null);
+                run?.();
+              }}
+            >
+              放弃修改
+            </Button>
           </DialogFooter>
         </DialogPopup>
       </Dialog>

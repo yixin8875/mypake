@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- 窗格 Pane: two offset window panes; a green status dot for local runtime. -->
+  <rect width="1024" height="1024" rx="232" fill="#1F2422"/>
+  <rect x="250" y="226" width="386" height="386" rx="94" fill="#59665E"/>
+  <rect x="392" y="368" width="386" height="386" rx="94" fill="#F3F0E7"/>
+  <circle cx="836" cy="836" r="54" fill="#3DBE8E"/>
+</svg>

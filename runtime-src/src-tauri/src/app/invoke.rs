@@ -577,9 +577,9 @@ pub fn quit_app(app: AppHandle) {
         .try_state::<crate::app::window::MultiWindowState>()
         .is_some_and(|state| state.pake_config.windows[0].fullscreen);
     let flags = if fullscreen {
-        StateFlags::all()
+        StateFlags::all() & !StateFlags::DECORATIONS
     } else {
-        StateFlags::all() & !StateFlags::FULLSCREEN
+        StateFlags::all() & !StateFlags::FULLSCREEN & !StateFlags::DECORATIONS
     };
     let _ = app.save_window_state(flags);
     app.exit(0);

@@ -21,17 +21,25 @@ export function AppIcon({
   name,
   size = 40,
   radius = 10,
+  fit = "cover",
+  inset = 16,
 }: {
   src?: string | null;
   name: string;
   size?: number;
   radius?: number;
+  fit?: "cover" | "contain";
+  inset?: number;
 }) {
   const letter = name.trim().charAt(0).toUpperCase() || "P";
+  const contain = fit === "contain";
 
   return (
     <Avatar
-      className="border border-border/60 text-white shadow-xs/5"
+      className={cn(
+        "border border-black/[0.06] text-white shadow-xs/5",
+        contain && "bg-card",
+      )}
       style={
         {
           "--avatar-size": `${size}px`,
@@ -39,7 +47,15 @@ export function AppIcon({
         } as CSSProperties
       }
     >
-      {src ? <AvatarImage alt="" draggable={false} src={src} /> : null}
+      {src ? (
+        <AvatarImage
+          alt=""
+          className={contain ? "object-contain" : undefined}
+          draggable={false}
+          src={src}
+          style={contain ? { padding: `${inset}px` } : undefined}
+        />
+      ) : null}
       <AvatarFallback className="text-white" style={{ background: colorFor(name) }}>
         {letter}
       </AvatarFallback>
@@ -133,7 +149,14 @@ export function SwitchRow({
   disabled?: boolean;
 }) {
   return (
-    <div className="flex min-h-14 items-center justify-between gap-6 px-4 py-3">
+    <div
+      className={`flex min-h-14 items-center justify-between gap-6 px-4 py-3 ${
+        disabled ? "" : "cursor-pointer transition-colors hover:bg-accent/30"
+      }`}
+      onClick={() => {
+        if (!disabled) onChange(!checked);
+      }}
+    >
       <span className="min-w-0 text-[15px] leading-5 text-foreground">
         {title}
         {desc ? <span className="text-muted-foreground">，{desc}</span> : null}
@@ -144,6 +167,7 @@ export function SwitchRow({
         className="[--thumb-size:--spacing(5)] sm:[--thumb-size:--spacing(5)]"
         disabled={disabled}
         onCheckedChange={onChange}
+        onClick={(event) => event.stopPropagation()}
       />
     </div>
   );

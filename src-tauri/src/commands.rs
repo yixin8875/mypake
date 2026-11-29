@@ -1,7 +1,7 @@
 use crate::model::*;
 use crate::{export, gallery, icons, install, sites, store};
 use std::path::Path;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 
 fn platform() -> String {
     if cfg!(target_os = "windows") {
@@ -28,9 +28,39 @@ pub fn bootstrap() -> Result<Bootstrap, String> {
         app_version: env!("CARGO_PKG_VERSION").into(),
         runtime_version: gallery::runtime_version(),
         default_settings: Settings::default(),
+        prefs: store::load_prefs(),
         gallery: gallery::gallery(),
         apps: store::load().apps,
     })
+}
+
+/// Keeps a requested window size inside the current monitor: the title bar and
+/// taskbar have to fit too, otherwise the window opens partly off screen.
+pub fn fit_prefs(window: &tauri::WebviewWindow, prefs: UiPrefs) -> UiPrefs {
+    let mut prefs = prefs.clamped();
+    if let Ok(Some(monitor)) = window.current_monitor() {
+        let scale = monitor.scale_factor().max(0.1);
+        let width = (monitor.size().width as f64 / scale).round() as u32;
+        let height = (monitor.size().height as f64 / scale).round() as u32;
+        prefs.window_width = prefs.window_width.min(width.saturating_sub(80).max(480));
+        prefs.window_height = prefs.window_height.min(height.saturating_sub(120).max(520));
+    }
+    prefs
+}
+
+#[tauri::command]
+pub fn save_prefs(app: AppHandle, prefs: UiPrefs) -> Result<UiPrefs, String> {
+    let Some(window) = app.get_webview_window("main") else {
+        let prefs = prefs.clamped();
+        store::save_prefs(&prefs)?;
+        return Ok(prefs);
+    };
+    let prefs = fit_prefs(&window, prefs);
+    store::save_prefs(&prefs)?;
+    window
+        .set_size(tauri::LogicalSize::new(prefs.window_width, prefs.window_height))
+        .map_err(|error| format!("无法调整窗口大小：{error}"))?;
+    Ok(prefs)
 }
 
 #[tauri::command]

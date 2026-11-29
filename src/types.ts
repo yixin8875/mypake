@@ -79,11 +79,30 @@ export interface GalleryApp {
   platforms: string[];
 }
 
+export interface UiPrefs {
+  windowWidth: number;
+  windowHeight: number;
+  iconSize: number;
+}
+
+export const DEFAULT_UI_PREFS: UiPrefs = {
+  windowWidth: 520,
+  windowHeight: 760,
+  iconSize: 64,
+};
+
+export const UI_PREFS_LIMITS = {
+  windowWidth: { min: 480, max: 1000, step: 20 },
+  windowHeight: { min: 520, max: 1200, step: 20 },
+  iconSize: { min: 40, max: 96, step: 4 },
+} as const;
+
 export interface Bootstrap {
   platform: "windows" | "macos" | "linux" | string;
   appVersion: string;
   runtimeVersion: string;
   defaultSettings: Settings;
+  prefs: UiPrefs;
   gallery: GalleryApp[];
   apps: AppRecord[];
 }

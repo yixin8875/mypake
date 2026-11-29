@@ -48,8 +48,23 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
+        .setup(|app| {
+            // The window is created hidden so it never flashes at the default
+            // size before the saved appearance preferences are applied.
+            if let Some(window) = app.get_webview_window("main") {
+                let prefs = commands::fit_prefs(&window, store::load_prefs());
+                let _ = window.set_size(tauri::LogicalSize::new(
+                    prefs.window_width,
+                    prefs.window_height,
+                ));
+                let _ = window.center();
+                window.show()?;
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             commands::bootstrap,
+            commands::save_prefs,
             commands::fetch_site_info,
             commands::create_app,
             commands::update_app,

@@ -1,4 +1,4 @@
-import type { Bootstrap, GalleryApp, Settings } from "./types";
+import { DEFAULT_UI_PREFS, type Bootstrap, type GalleryApp, type Settings } from "./types";
 
 const DEFAULTS: Settings = {
   width: 1200,
@@ -158,6 +158,7 @@ export const mockBootstrap = (): Bootstrap => ({
   appVersion: "0.1.1",
   runtimeVersion: "3.21.0",
   defaultSettings: DEFAULTS,
+  prefs: DEFAULT_UI_PREFS,
   gallery,
   apps: [
     {

@@ -16,6 +16,19 @@ const env = { ...process.env, RUSTUP_TOOLCHAIN: process.env.RUSTUP_TOOLCHAIN || 
 // Windows and Linux have no Objective-C exceptions, so a smaller abort build is safe.
 if (!isMac) env.CARGO_PROFILE_RELEASE_PANIC = "abort";
 
+// tauri.conf.json points frontendDist at runtime-src/dist, which is gitignored.
+// A bare index.html is enough: the runtime loads the site itself, not app pages.
+const distDir = join(root, "runtime-src", "dist");
+await mkdir(distDir, { recursive: true });
+try {
+  await readFile(join(distDir, "index.html"));
+} catch {
+  await writeFile(
+    join(distDir, "index.html"),
+    '<!doctype html>\n<html lang="en">\n  <head><meta charset="utf-8" /><title>Pake</title></head>\n  <body></body>\n</html>\n',
+  );
+}
+
 console.log(`Building Pake runtime (${platform}, runtime-template)...`);
 const build = spawnSync(
   "cargo",

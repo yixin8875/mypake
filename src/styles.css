@@ -49,6 +49,9 @@
 }
 
 @theme inline {
+  /* The app window is never narrower than 520px, so treat every viewport as
+     desktop: Coss components otherwise switch to their mobile (larger) sizes. */
+  --breakpoint-sm: 30rem;
   --animate-skeleton: skeleton 2s -1s infinite linear;
   --animate-caret-blink: 1s ease-out infinite caret-blink;
   --animate-toast-success-odd: toast-success-odd 0.32s cubic-bezier(0.5, 1, 0.89, 1);

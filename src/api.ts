@@ -1,6 +1,6 @@
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { mockBootstrap } from "./mock";
-import type { AppDraft, AppRecord, Bootstrap, InstallResult, SiteInfo } from "./types";
+import type { AppDraft, AppRecord, Bootstrap, InstallResult, SiteInfo, UiPrefs } from "./types";
 
 export const isTauri = (): boolean =>
   typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -10,6 +10,11 @@ const mockState = { boot: mockBootstrap() };
 export async function bootstrap(): Promise<Bootstrap> {
   if (!isTauri()) return mockState.boot;
   return invoke<Bootstrap>("bootstrap");
+}
+
+export async function savePrefs(prefs: UiPrefs): Promise<UiPrefs> {
+  if (!isTauri()) return prefs;
+  return invoke<UiPrefs>("save_prefs", { prefs });
 }
 
 export async function fetchSiteInfo(url: string): Promise<SiteInfo> {

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Check } from "lucide-react";
 import { createApp, fileUrl, isTauri, updateApp } from "../api";
@@ -61,11 +61,13 @@ export function AppEditor({
   boot,
   initial,
   onSaved,
+  onDirtyChange,
   notify,
 }: {
   boot: Bootstrap;
   initial: { draft: AppDraft; record?: AppRecord };
   onSaved: (app: AppRecord, warnings: string[]) => void;
+  onDirtyChange: (dirty: boolean) => void;
   notify: Notify;
 }) {
   const [draft, setDraft] = useState<AppDraft>(initial.draft);
@@ -73,6 +75,19 @@ export function AppEditor({
   const [conflict, setConflict] = useState(false);
   const record = initial.record;
   const mac = boot.platform === "macos";
+
+  useEffect(() => {
+    const snapshot = (value: AppDraft) =>
+      JSON.stringify({
+        name: value.name,
+        url: value.url,
+        icon: value.icon ?? null,
+        settings: value.settings,
+        recipeId: value.recipeId ?? null,
+        recipeVersion: value.recipeVersion ?? null,
+      });
+    onDirtyChange(snapshot(draft) !== snapshot(initial.draft));
+  }, [draft, initial.draft, onDirtyChange]);
 
   const updateField = <K extends keyof AppDraft>(key: K, value: AppDraft[K]) => {
     setDraft((current) => ({ ...current, [key]: value }));

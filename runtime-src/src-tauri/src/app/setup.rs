@@ -104,9 +104,9 @@ pub fn set_system_tray(
             }
             "quit" => {
                 let flags = if _init_fullscreen {
-                    StateFlags::all()
+                    StateFlags::all() & !StateFlags::DECORATIONS
                 } else {
-                    StateFlags::all() & !StateFlags::FULLSCREEN
+                    StateFlags::all() & !StateFlags::FULLSCREEN & !StateFlags::DECORATIONS
                 };
                 let _ = app.save_window_state(flags);
                 app.exit(0);

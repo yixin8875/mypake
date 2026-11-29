@@ -1,6 +1,6 @@
-# Pake UI
+# Pane
 
-把任意网页变成一个轻量的桌面应用。Pake UI 是一个开源的桌面端，参照 [Pake 付费桌面端](https://pake.run/zh) 的用法重新实现：粘贴网址、挑选模板、调整窗口和广告过滤，点一下就能生成本机应用。终端用户不需要安装 Node.js、Rust 或任何编译工具。
+把任意网页变成一个轻量的桌面应用。Pane 是一个开源的桌面端，参照 [Pake 付费桌面端](https://pake.run/zh) 的用法重新实现：粘贴网址、挑选模板、调整窗口和广告过滤，点一下就能生成本机应用。终端用户不需要安装 Node.js、Rust 或任何编译工具。
 
 > 本项目使用 [tw93/Pake](https://github.com/tw93/Pake) 的 GPL-3.0 运行时构建，按 GPL-3.0-or-later 分发。名称与商标归原作者所有，详见 [NOTICE.md](NOTICE.md)、[LICENSE](LICENSE)、[LICENSE-EXCEPTION](LICENSE-EXCEPTION) 和 [TRADEMARK.md](TRADEMARK.md)。
 
@@ -25,9 +25,9 @@
 
 ## 它是怎么工作的
 
-Pake 的运行时本身支持“模板 + 配置”的模式（Cargo feature `runtime-template`）。Pake UI 把这个模式做成桌面端：
+Pake 的运行时本身支持“模板 + 配置”的模式（Cargo feature `runtime-template`）。Pane 把这个模式做成桌面端：
 
-1. 安装 Pake UI 时自带一份预编译运行时 `PakeRuntime.exe`（约 12 MB，来自上游 Pake 3.21.0）。
+1. 安装 Pane 时自带一份预编译运行时 `PakeRuntime.exe`（约 12 MB，来自上游 Pake 3.21.0）。
 2. 创建应用时，把运行时复制到应用目录，写入 `pake-runtime/` 配置，并改写可执行文件的图标资源。
 3. 生成的应用读取同一目录下的配置启动，不需要编译器，也不需要联网。
 
@@ -48,7 +48,7 @@ Pake 的运行时本身支持“模板 + 配置”的模式（Cargo feature `run
 - 卸载会移除应用目录、开始菜单快捷方式和卸载注册表项；勾选“同时删除登录状态”才会清理浏览数据。
 - 应用图标直接写入 PE 的图标资源（RT_ICON / RT_GROUP_ICON），运行时会从可执行文件重新读取标题栏和任务栏图标，所以不需要改运行时代码。
 
-Pake UI 自己的数据保存在 `%APPDATA%\PakeUI\apps.json`，写入采用临时文件替换，损坏时保留 `apps.corrupt.json`。
+Pane 自己的数据保存在 `%APPDATA%\PakeUI\apps.json`，写入采用临时文件替换，损坏时保留 `apps.corrupt.json`。
 
 ## 开发
 
@@ -57,7 +57,7 @@ Pake UI 自己的数据保存在 `%APPDATA%\PakeUI\apps.json`，写入采用临�
 - Node.js 20+ 与 pnpm 10+
 - Rust stable
 - Windows 10/11 + WebView2 Runtime + Visual Studio Build Tools（C++ 桌面开发）
-- macOS / Linux 可运行 Pake UI 本体，但当前版本的“创建应用”只支持 Windows
+- macOS / Linux 可运行 Pane 本体，但当前版本的“创建应用”只支持 Windows
 
 ```powershell
 pnpm install
@@ -71,7 +71,7 @@ pnpm tauri dev    # 启动桌面端
 pnpm build:gallery   # 由 runtime-src/gallery 生成 src-tauri/resources/gallery.json
 pnpm fetch:icons     # 把精选模板图标下载到 public/gallery 并生成 src/lib/gallery-icons.ts
 pnpm build:runtime   # 重新编译运行时（runtime-template feature）
-pnpm tauri build     # 构建 Pake UI 与 NSIS 安装包
+pnpm tauri build     # 构建 Pane 与 NSIS 安装包
 ```
 
 - 运行时源码位于 `runtime-src/`（上游 Pake 源码裁剪，保留 `src-tauri`、`filters`、`gallery` 与许可证）。
@@ -109,7 +109,7 @@ scripts/                模板、图标与运行时构建脚本
 
 ## 隐私
 
-Pake UI 不包含遥测和账号系统。创建应用时会请求目标网站的标题与图标；其余数据都留在本机。广告过滤规则随运行时离线打包，不会上传浏览记录。
+Pane 不包含遥测和账号系统。创建应用时会请求目标网站的标题与图标；其余数据都留在本机。广告过滤规则随运行时离线打包，不会上传浏览记录。
 
 ## 已知限制
 
@@ -117,9 +117,9 @@ Pake UI 不包含遥测和账号系统。创建应用时会请求目标网站的
 - 尚未内置浏览器扩展管理（付费版的部分模板依赖扩展增强）；现有的广告过滤通过运行时的内容拦截完成。
 - `.pake` 是本项目自己的导出格式（`format: "pake-ui"`），与付费版的配置文件不通用。
 - 安装包未做代码签名，首次运行可能出现 SmartScreen 提示。
-- 自动更新只覆盖 Pake UI 本体；由它生成的应用仍通过“我的应用”里的运行时更新单独升级。
+- 自动更新只覆盖 Pane 本体；由它生成的应用仍通过“我的应用”里的运行时更新单独升级。
 - 运行时与精选模板来自上游，升级方式为替换 `runtime-src/` 并重新构建。
 
 ## 许可
 
-Pake UI 以 GPL-3.0-or-later 发布。运行时源码、广告过滤规则和精选模板来自 [tw93/Pake](https://github.com/tw93/Pake)，版权归原作者与贡献者所有。上游的附加条款见 [LICENSE-EXCEPTION](LICENSE-EXCEPTION)，名称与商标说明见 [TRADEMARK.md](TRADEMARK.md)。
+Pane 以 GPL-3.0-or-later 发布。运行时源码、广告过滤规则和精选模板来自 [tw93/Pake](https://github.com/tw93/Pake)，版权归原作者与贡献者所有。上游的附加条款见 [LICENSE-EXCEPTION](LICENSE-EXCEPTION)，名称与商标说明见 [TRADEMARK.md](TRADEMARK.md)。

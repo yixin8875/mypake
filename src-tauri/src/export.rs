@@ -59,10 +59,10 @@ pub fn parse(path: &Path) -> Result<Vec<AppDraft>, String> {
     let file: ExportFile =
         serde_json::from_str(&contents).map_err(|_| "配置文件无效或已损坏".to_string())?;
     if file.format != EXPORT_FORMAT {
-        return Err("这不是 Pake UI 的配置文件".into());
+        return Err("这不是 Pane 的配置文件".into());
     }
     if file.version > EXPORT_VERSION {
-        return Err("配置文件来自更新的 Pake UI，请先升级".into());
+        return Err("配置文件来自更新的 Pane，请先升级".into());
     }
     if file.apps.is_empty() {
         return Err("配置文件里没有应用".into());
@@ -103,7 +103,7 @@ mod tests {
             r#"{"format":"other","version":1,"exportedAt":"2026-11-28T00:00:00Z","apps":[]}"#,
         )
         .unwrap();
-        assert!(parse(&path).unwrap_err().contains("Pake UI"));
+        assert!(parse(&path).unwrap_err().contains("Pane"));
         let _ = std::fs::remove_dir_all(dir);
     }
 

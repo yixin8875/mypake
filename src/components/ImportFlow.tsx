@@ -26,7 +26,7 @@ export function ImportFlow({
 
   const pickFile = async () => {
     if (!isTauri()) {
-      notify("浏览器预览模式不能读取本地文件，请在 Pake UI 桌面端里导入", "info");
+      notify("浏览器预览模式不能读取本地文件，请在 Pane 桌面端里导入", "info");
       return;
     }
     try {
@@ -108,7 +108,7 @@ export function ImportFlow({
             <div className="mt-0.5 text-xs leading-5 text-muted-foreground">
               {fileName
                 ? "包含应用名称、网址、图标、窗口和广告过滤设置"
-                : "配置文件由 Pake UI 导出，导入后会重新生成本地应用"}
+                : "配置文件由 Pane 导出，导入后会重新生成本地应用"}
             </div>
           </div>
           <Button onClick={pickFile} size="sm" variant="secondary">

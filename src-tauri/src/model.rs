@@ -204,8 +204,39 @@ pub struct Bootstrap {
     pub app_version: String,
     pub runtime_version: String,
     pub default_settings: Settings,
+    pub prefs: UiPrefs,
     pub gallery: Vec<GalleryApp>,
     pub apps: Vec<AppRecord>,
+}
+
+/// Appearance of the Pake UI shell itself: window size and gallery icon size.
+/// Stored in `prefs.json` next to `apps.json`.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct UiPrefs {
+    pub window_width: u32,
+    pub window_height: u32,
+    pub icon_size: u32,
+}
+
+impl Default for UiPrefs {
+    fn default() -> Self {
+        Self {
+            window_width: 520,
+            window_height: 760,
+            icon_size: 64,
+        }
+    }
+}
+
+impl UiPrefs {
+    pub fn clamped(self) -> Self {
+        Self {
+            window_width: self.window_width.clamp(480, 1000),
+            window_height: self.window_height.clamp(520, 1200),
+            icon_size: self.icon_size.clamp(40, 112),
+        }
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
