@@ -20,6 +20,8 @@ pub mod media_permission;
 pub mod menu;
 #[cfg(target_os = "macos")]
 pub mod nav_buttons;
+#[cfg(target_os = "windows")]
+pub mod nav_overlay;
 pub mod navigation;
 pub mod notification;
 pub mod passkey;

@@ -432,6 +432,16 @@ export function AppEditor({
           onChange={(value) => updateSetting("showSystemTray", value)}
           title="托盘图标"
         />
+        <SwitchRow
+          checked={draft.settings.navigationButtons}
+          desc={
+            mac
+              ? "在标题栏显示前进 / 后退按钮"
+              : "在页面左下角浮动显示返回、前进和回到首页按钮"
+          }
+          onChange={(value) => updateSetting("navigationButtons", value)}
+          title="显示导航条"
+        />
         {mac ? (
           <>
             <SwitchRow
@@ -439,11 +449,6 @@ export function AppEditor({
               desc="标题栏与网页背景融合"
               onChange={(value) => updateSetting("transparentTitleBar", value)}
               title="透明标题栏"
-            />
-            <SwitchRow
-              checked={draft.settings.navigationButtons}
-              onChange={(value) => updateSetting("navigationButtons", value)}
-              title="显示前进 / 后退按钮"
             />
             <SwitchRow
               checked={draft.settings.hideDockIcon}

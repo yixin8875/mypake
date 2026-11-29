@@ -974,6 +974,13 @@ fn build_window(
 
     window_builder = window_builder.initialization_script(include_str!("../inject/toast.js"));
 
+    // Opt-in floating bar, so apps that do not ask for it never pay for it.
+    #[cfg(not(target_os = "macos"))]
+    if window_config.navigation_buttons {
+        window_builder =
+            window_builder.initialization_script(include_str!("../inject/nav_bar.js"));
+    }
+
     // WebView2's native Fullscreen API already drives Tauri's window fullscreen.
     // Keep its top-layer layout and player controls instead of overriding the API.
     #[cfg(not(target_os = "windows"))]
@@ -1489,6 +1496,11 @@ fn build_window(
     #[cfg(target_os = "macos")]
     if window_config.navigation_buttons {
         crate::app::nav_buttons::install(app, &window);
+    }
+
+    #[cfg(target_os = "windows")]
+    if window_config.navigation_buttons {
+        crate::app::nav_overlay::install(&window);
     }
 
     // A shared identifier alone leaves each NSWindow in automatic mode.

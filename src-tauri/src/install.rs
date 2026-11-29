@@ -134,7 +134,7 @@ pub fn build_pake_json(settings: &Settings, url: &str) -> Value {
     let tray = settings.show_system_tray || settings.start_to_tray || (!mac && settings.hide_on_close);
     let start_to_tray = settings.start_to_tray && tray;
     let hide_dock_icon = mac && settings.hide_dock_icon && tray;
-    let navigation_buttons = mac && settings.navigation_buttons;
+    let navigation_buttons = settings.navigation_buttons;
     let user_agent = settings.user_agent.trim();
     let user_agent = if user_agent.is_empty() {
         json!({
@@ -770,6 +770,18 @@ mod tests {
     fn identifiers_follow_the_runtime_rules() {
         let identifier = gen_identifier("Notion Work");
         assert!(identifier.starts_with("com.pakeui.notion-work."));
+    }
+
+    #[test]
+    fn navigation_buttons_are_opt_in_on_every_platform() {
+        let mut settings = Settings::default();
+        assert!(!settings.navigation_buttons);
+        let off = build_pake_json(&settings, "https://example.com");
+        assert_eq!(off["windows"][0]["navigation_buttons"], false);
+
+        settings.navigation_buttons = true;
+        let on = build_pake_json(&settings, "https://example.com");
+        assert_eq!(on["windows"][0]["navigation_buttons"], true);
     }
 
     #[test]
