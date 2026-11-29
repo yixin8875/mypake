@@ -1,0 +1,648 @@
+[
+  {
+    "id": "chatgpt",
+    "version": 1,
+    "name": {
+      "en": "ChatGPT",
+      "zh-Hans": "ChatGPT"
+    },
+    "url": "https://chatgpt.com/",
+    "category": "ai",
+    "description": {
+      "en": "OpenAI's assistant for chat, writing and code",
+      "zh-Hans": "OpenAI 的对话助手，写作和编程都能用"
+    },
+    "icon": "https://cdn.oaistatic.com/assets/apple-touch-icon-mz9nytnj.webp",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "claude",
+    "version": 1,
+    "name": {
+      "en": "Claude",
+      "zh-Hans": "Claude"
+    },
+    "url": "https://claude.ai/",
+    "category": "ai",
+    "description": {
+      "en": "Anthropic's assistant for writing, analysis and code",
+      "zh-Hans": "Anthropic 的 AI 助手，适合写作、分析和编程"
+    },
+    "icon": "https://claude.ai/apple-touch-icon.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "deepseek",
+    "version": 1,
+    "name": {
+      "en": "DeepSeek",
+      "zh-Hans": "DeepSeek"
+    },
+    "url": "https://chat.deepseek.com/",
+    "category": "ai",
+    "description": {
+      "en": "Chat with DeepSeek models",
+      "zh-Hans": "和 DeepSeek 模型对话"
+    },
+    "icon": "https://fe-static.deepseek.com/chat/icon-512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "devdocs",
+    "version": 1,
+    "name": {
+      "en": "DevDocs",
+      "zh-Hans": "DevDocs"
+    },
+    "url": "https://devdocs.io/",
+    "category": "developer",
+    "description": {
+      "en": "API docs for many languages in one place",
+      "zh-Hans": "多种语言和框架的 API 文档合集"
+    },
+    "icon": "https://devdocs.io/images/apple-icon-160.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "discord",
+    "version": 1,
+    "name": {
+      "en": "Discord",
+      "zh-Hans": "Discord"
+    },
+    "url": "https://discord.com/app",
+    "category": "social",
+    "description": {
+      "en": "Voice, video and text communities",
+      "zh-Hans": "语音、视频和文字社区"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/9c/e0/659ce065-5dd8-eb35-378f-217d9658f6d9/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "excalidraw",
+    "version": 1,
+    "name": {
+      "en": "Excalidraw",
+      "zh-Hans": "Excalidraw"
+    },
+    "url": "https://excalidraw.com/",
+    "category": "productivity",
+    "description": {
+      "en": "Sketch diagrams in a hand-drawn style",
+      "zh-Hans": "手绘风格的白板和示意图"
+    },
+    "icon": "https://excalidraw.com/android-chrome-512x512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "figma",
+    "version": 1,
+    "name": {
+      "en": "Figma",
+      "zh-Hans": "Figma"
+    },
+    "url": "https://www.figma.com/",
+    "category": "productivity",
+    "description": {
+      "en": "Design interfaces together",
+      "zh-Hans": "多人协作的界面设计工具"
+    },
+    "icon": "https://cdn.tw93.fun/pake/icons/figma.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "flomo",
+    "version": 1,
+    "name": {
+      "en": "flomo",
+      "zh-Hans": "flomo 浮墨"
+    },
+    "url": "https://v.flomoapp.com/mine",
+    "category": "productivity",
+    "description": {
+      "en": "Jot down short notes and ideas",
+      "zh-Hans": "随手记录想法的卡片笔记"
+    },
+    "icon": "https://v.flomoapp.com/img/icons/android-chrome-512x512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "gemini-notebook",
+    "version": 1,
+    "name": {
+      "en": "NotebookLM",
+      "zh-Hans": "NotebookLM"
+    },
+    "url": "https://notebook.google.com/",
+    "category": "ai",
+    "description": {
+      "en": "Ask questions about your own sources",
+      "zh-Hans": "基于你自己的资料提问和整理"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/90/80/7b/90807ba9-0714-a5af-2cf4-c09d5e5488c9/gemini_notebook_ios-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "gemini",
+    "version": 1,
+    "name": {
+      "en": "Gemini",
+      "zh-Hans": "Gemini"
+    },
+    "url": "https://gemini.google.com/",
+    "category": "ai",
+    "description": {
+      "en": "Google's AI assistant",
+      "zh-Hans": "Google 的 AI 助手"
+    },
+    "icon": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "github",
+    "version": 1,
+    "name": {
+      "en": "GitHub",
+      "zh-Hans": "GitHub"
+    },
+    "url": "https://github.com/",
+    "category": "developer",
+    "description": {
+      "en": "Code, issues and pull requests",
+      "zh-Hans": "代码、Issue 和 Pull Request"
+    },
+    "icon": "https://github.com/fluidicon.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "gmail",
+    "version": 1,
+    "name": {
+      "en": "Gmail",
+      "zh-Hans": "Gmail"
+    },
+    "url": "https://mail.google.com/",
+    "category": "productivity",
+    "description": {
+      "en": "Google's email",
+      "zh-Hans": "谷歌邮箱"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/83/a9/eb/83a9eb0a-ab2b-da1f-41a9-8357822787a8/gmail_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "google-calendar",
+    "version": 1,
+    "name": {
+      "en": "Google Calendar",
+      "zh-Hans": "Google 日历"
+    },
+    "url": "https://calendar.google.com/",
+    "category": "productivity",
+    "description": {
+      "en": "Plan events and share calendars",
+      "zh-Hans": "安排日程，共享日历"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/69/d3/40/69d34020-b001-6856-bdde-cce3ebe93803/calendar_2026_ios-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "grok",
+    "version": 1,
+    "name": {
+      "en": "Grok",
+      "zh-Hans": "Grok"
+    },
+    "url": "https://grok.com/",
+    "category": "ai",
+    "description": {
+      "en": "xAI's assistant",
+      "zh-Hans": "xAI 的 AI 助手"
+    },
+    "icon": "https://cdn.tw93.fun/pake/icons/grok.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "instagram",
+    "version": 1,
+    "name": {
+      "en": "Instagram",
+      "zh-Hans": "Instagram"
+    },
+    "url": "https://www.instagram.com/",
+    "category": "social",
+    "description": {
+      "en": "Photos, reels and messages",
+      "zh-Hans": "照片、短视频和私信"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/65/b4/b1/65b4b1e1-9891-0b84-4d9a-6370410bfbf4/Prod-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "kindle",
+    "version": 1,
+    "name": {
+      "en": "Kindle",
+      "zh-Hans": "Kindle"
+    },
+    "url": "https://read.amazon.com/",
+    "category": "reading",
+    "description": {
+      "en": "Read your Kindle books",
+      "zh-Hans": "读你的 Kindle 书"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/5d/45/625d453c-1265-3332-d5bd-66f04e528323/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-0-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "linear",
+    "version": 1,
+    "name": {
+      "en": "Linear",
+      "zh-Hans": "Linear"
+    },
+    "url": "https://linear.app/",
+    "category": "productivity",
+    "description": {
+      "en": "Plan and track product work",
+      "zh-Hans": "规划和跟踪产品开发"
+    },
+    "icon": "https://cdn.tw93.fun/pake/icons/linear.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "linkedin",
+    "version": 1,
+    "name": {
+      "en": "LinkedIn",
+      "zh-Hans": "领英"
+    },
+    "url": "https://www.linkedin.com/",
+    "category": "social",
+    "description": {
+      "en": "Work profiles, jobs and news",
+      "zh-Hans": "职业档案、招聘和行业动态"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f1/bb/91/f1bb91ff-6346-da9f-d7a3-b8eb4d0fd110/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "music-for-programming",
+    "version": 1,
+    "name": {
+      "en": "MFP",
+      "zh-Hans": "MFP"
+    },
+    "url": "https://musicforprogramming.net/",
+    "category": "media",
+    "description": {
+      "en": "Long mixes to stay focused while you code",
+      "zh-Hans": "适合写代码时专注听的长混音"
+    },
+    "icon": "https://musicforprogramming.net/favicon.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "notion",
+    "version": 1,
+    "name": {
+      "en": "Notion",
+      "zh-Hans": "Notion"
+    },
+    "url": "https://app.notion.com/",
+    "category": "productivity",
+    "description": {
+      "en": "Docs, notes and wikis in one workspace",
+      "zh-Hans": "文档、笔记和知识库放在一个工作区"
+    },
+    "icon": "https://www.notion.com/front-static/logo-ios.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "outlook",
+    "version": 1,
+    "name": {
+      "en": "Outlook",
+      "zh-Hans": "Outlook"
+    },
+    "url": "https://outlook.live.com/",
+    "category": "productivity",
+    "description": {
+      "en": "Microsoft email and calendar",
+      "zh-Hans": "微软的邮件和日历"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/e8/bd/cbe8bd39-9c76-6068-db83-5521a85e128b/AppIcon-outlook.prod-0-0-1x_U007epad-0-1-0-0-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "perplexity",
+    "version": 1,
+    "name": {
+      "en": "Perplexity",
+      "zh-Hans": "Perplexity"
+    },
+    "url": "https://www.perplexity.ai/",
+    "category": "ai",
+    "description": {
+      "en": "Ask questions and get answers with sources",
+      "zh-Hans": "提问后给出带来源的回答"
+    },
+    "icon": "https://cdn.tw93.fun/pake/icons/perplexity.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "qwerty-learner",
+    "version": 1,
+    "name": {
+      "en": "Qwerty Learner",
+      "zh-Hans": "Qwerty Learner"
+    },
+    "url": "https://qwerty.kaiyi.cool/",
+    "category": "developer",
+    "description": {
+      "en": "Typing practice for English words, made for programmers",
+      "zh-Hans": "给程序员的英语单词打字练习"
+    },
+    "icon": "https://qwerty.kaiyi.cool/android-chrome-512x512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "readwise-reader",
+    "version": 1,
+    "name": {
+      "en": "Readwise",
+      "zh-Hans": "Readwise"
+    },
+    "url": "https://read.readwise.io/",
+    "category": "reading",
+    "description": {
+      "en": "Save articles and read them later",
+      "zh-Hans": "收藏文章，稍后阅读"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a9/cc/3d/a9cc3d06-038b-0212-1555-2a9fa1932acf/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "reddit",
+    "version": 1,
+    "name": {
+      "en": "Reddit",
+      "zh-Hans": "Reddit"
+    },
+    "url": "https://www.reddit.com/",
+    "category": "social",
+    "description": {
+      "en": "Communities on every topic",
+      "zh-Hans": "各种话题的社区"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/5d/4f/075d4fc3-9818-1565-cbf4-75c49455eb45/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "slack",
+    "version": 1,
+    "name": {
+      "en": "Slack",
+      "zh-Hans": "Slack"
+    },
+    "url": "https://app.slack.com/client",
+    "category": "productivity",
+    "description": {
+      "en": "Team chat and channels",
+      "zh-Hans": "团队聊天和频道"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ad/19/d2/ad19d29c-62c5-eadc-158c-2dc96f2228b2/slack_icon_prod-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "spotify",
+    "version": 1,
+    "name": {
+      "en": "Spotify",
+      "zh-Hans": "Spotify"
+    },
+    "url": "https://open.spotify.com/",
+    "category": "media",
+    "description": {
+      "en": "Music and podcasts",
+      "zh-Hans": "音乐和播客"
+    },
+    "icon": "https://cdn.tw93.fun/pake/icons/spotify.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "telegram",
+    "version": 1,
+    "name": {
+      "en": "Telegram",
+      "zh-Hans": "Telegram"
+    },
+    "url": "https://web.telegram.org/a/",
+    "category": "social",
+    "description": {
+      "en": "Telegram on the web",
+      "zh-Hans": "网页版 Telegram"
+    },
+    "icon": "https://web.telegram.org/a/icon-512x512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "weread",
+    "version": 1,
+    "name": {
+      "en": "WeRead",
+      "zh-Hans": "微信读书"
+    },
+    "url": "https://weread.qq.com/",
+    "category": "reading",
+    "description": {
+      "en": "Read your WeRead books on the desktop",
+      "zh-Hans": "在电脑上读微信读书"
+    },
+    "icon": "https://rescdn.qqmail.com/node/wr/wrpage/style/images/independent/appleTouchIcon/apple-touch-icon-152x152.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "whatsapp",
+    "version": 1,
+    "name": {
+      "en": "WhatsApp",
+      "zh-Hans": "WhatsApp"
+    },
+    "url": "https://web.whatsapp.com/",
+    "category": "social",
+    "description": {
+      "en": "Messages and calls",
+      "zh-Hans": "消息和通话"
+    },
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b1/34/08/b1340868-af8b-86b9-5192-9ace445bf893/Placeholder.mill/512x512bb.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "x",
+    "version": 1,
+    "name": {
+      "en": "X",
+      "zh-Hans": "X"
+    },
+    "url": "https://x.com/",
+    "category": "social",
+    "description": {
+      "en": "Follow posts and conversations",
+      "zh-Hans": "看动态和讨论"
+    },
+    "icon": "https://cdn.tw93.fun/pake/icons/x.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "xiaohongshu",
+    "version": 2,
+    "name": {
+      "en": "Xiaohongshu",
+      "zh-Hans": "小红书"
+    },
+    "url": "https://www.xiaohongshu.com/explore",
+    "category": "social",
+    "description": {
+      "en": "Lifestyle notes and recommendations",
+      "zh-Hans": "生活方式笔记和分享"
+    },
+    "icon": "https://picasso-static.xiaohongshu.com/fe-platform/f43dc4a8baf03678996c62d8db6ebc01a82256ff.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "// Xiaohongshu's creator platform, creator.xiaohongshu.com, is a separate site\n// the app opens in place of the notes, and nothing on it leads back to them:\n// a user who opened it found no way home. Its Xiaohongshu logo, top left with\n// the platform's name, now goes back to the home page.\n(() => {\n  if (location.hostname !== \"creator.xiaohongshu.com\") return;\n  const HOME = \"https://www.xiaohongshu.com/explore\";\n  const MARK = \"pakeHome\";\n\n  // The logo is the header's first svg; its group is the nearest ancestor that\n  // also holds the platform's name. Class names are generated, so none is used.\n  const findLogo = () => {\n    for (const svg of document.querySelectorAll(\"svg\")) {\n      const box = svg.getBoundingClientRect();\n      if (box.width === 0 || box.top > 80 || box.left > 160) continue;\n      for (\n        let group = svg.parentElement, depth = 0;\n        group && depth < 4;\n        group = group.parentElement, depth++\n      ) {\n        const width = group.getBoundingClientRect().width;\n        if (width > 420) break;\n        if (group.textContent.includes(\"创作服务平台\")) return group;\n      }\n      return svg.parentElement;\n    }\n    return null;\n  };\n\n  let marked = null;\n  const mark = () => {\n    if (marked?.isConnected) return;\n    const logo = findLogo();\n    if (!logo || logo.dataset[MARK]) return;\n    marked = logo;\n    logo.dataset[MARK] = \"1\";\n    logo.style.cursor = \"pointer\";\n    logo.addEventListener(\"click\", (event) => {\n      if (\n        event.button !== 0 ||\n        event.metaKey ||\n        event.ctrlKey ||\n        event.shiftKey ||\n        event.altKey\n      )\n        return;\n      event.preventDefault();\n      event.stopPropagation();\n      location.href = HOME;\n    });\n  };\n\n  const start = () => {\n    mark();\n    new MutationObserver(mark).observe(document.body, {\n      childList: true,\n      subtree: true,\n    });\n  };\n  if (document.body) start();\n  else document.addEventListener(\"DOMContentLoaded\", start, { once: true });\n})();\n",
+    "platforms": []
+  },
+  {
+    "id": "youtube-music",
+    "version": 1,
+    "name": {
+      "en": "YouTube Music",
+      "zh-Hans": "YouTube Music"
+    },
+    "url": "https://music.youtube.com/",
+    "category": "media",
+    "description": {
+      "en": "Songs, albums and playlists",
+      "zh-Hans": "听歌、专辑和歌单"
+    },
+    "icon": "https://www.gstatic.com/youtube/media/ytm/images/applauncher/music_icon_512x512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  },
+  {
+    "id": "youtube",
+    "version": 1,
+    "name": {
+      "en": "YouTube",
+      "zh-Hans": "YouTube"
+    },
+    "url": "https://www.youtube.com/",
+    "category": "media",
+    "description": {
+      "en": "Watch videos and follow channels",
+      "zh-Hans": "看视频和订阅频道"
+    },
+    "icon": "https://www.gstatic.com/youtube/img/web/maskable/logo_512x512.png",
+    "window": {},
+    "injectCss": "",
+    "injectJs": "",
+    "platforms": []
+  }
+]

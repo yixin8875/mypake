@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+runtime-src/src-tauri/target/
+*.log
+.DS_Store
+.vite/
+.env
+.env.*
+*.key
+*.pem

@@ -1,0 +1,180 @@
+import type { Bootstrap, GalleryApp, Settings } from "./types";
+
+const DEFAULTS: Settings = {
+  width: 1200,
+  height: 780,
+  minWidth: 0,
+  minHeight: 0,
+  zoom: 100,
+  fullscreen: false,
+  maximize: false,
+  hideTitleBar: false,
+  transparentTitleBar: false,
+  hideWindowDecorations: false,
+  darkMode: false,
+  hideOnClose: false,
+  startToTray: false,
+  showSystemTray: false,
+  navigationButtons: false,
+  hideDockIcon: false,
+  launchAtLogin: false,
+  restoreLastUrl: false,
+  multiWindow: false,
+  multiInstance: false,
+  newWindow: false,
+  alwaysOnTop: false,
+  incognito: false,
+  enableFind: false,
+  passwordAutosave: false,
+  enableWasm: false,
+  ignoreCertificateErrors: false,
+  basicAuth: false,
+  disabledWebShortcuts: false,
+  forceInternalNavigation: false,
+  userAgent: "",
+  internalUrlRegex: "",
+  activationShortcut: "",
+  proxyUrl: "",
+  downloadDir: "",
+  contentBlocking: [],
+  customCss: "",
+  customJs: "",
+};
+
+type RecipeSeed = {
+  id: string;
+  name: string;
+  url: string;
+  category: GalleryApp["category"];
+  description: string;
+  icon: string;
+  window?: Partial<Settings>;
+};
+
+const SEEDS: RecipeSeed[] = [
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    url: "https://chatgpt.com/",
+    category: "ai",
+    description: "OpenAI 的对话助手，写作和编程都能用",
+    icon: "https://cdn.oaistatic.com/assets/apple-touch-icon-mz9nytnj.webp",
+  },
+  {
+    id: "claude",
+    name: "Claude",
+    url: "https://claude.ai/",
+    category: "ai",
+    description: "Anthropic 的写作与代码助手",
+    icon: "https://claude.ai/images/claude_app_icon.png?v=3",
+  },
+  {
+    id: "deepseek",
+    name: "DeepSeek",
+    url: "https://chat.deepseek.com/",
+    category: "ai",
+    description: "推理与写作对话助手",
+    icon: "https://cdn.deepseek.com/logo.png",
+  },
+  {
+    id: "notion",
+    name: "Notion",
+    url: "https://app.notion.com/",
+    category: "productivity",
+    description: "文档、笔记和知识库放在一个工作区",
+    icon: "https://www.notion.com/front-static/logo-ios.png",
+    window: { width: 1280, height: 820 },
+  },
+  {
+    id: "excalidraw",
+    name: "Excalidraw",
+    url: "https://excalidraw.com/",
+    category: "productivity",
+    description: "手绘风格的白板和示意图",
+    icon: "https://excalidraw.com/android-chrome-512x512.png",
+  },
+  {
+    id: "github",
+    name: "GitHub",
+    url: "https://github.com/",
+    category: "developer",
+    description: "代码托管、评审与协作",
+    icon: "https://github.githubassets.com/apple-touch-icon-180x180.png",
+  },
+  {
+    id: "youtube-music",
+    name: "YouTube Music",
+    url: "https://music.youtube.com/",
+    category: "media",
+    description: "流媒体音乐与现场演出",
+    icon: "https://music.youtube.com/img/favicon_144.png",
+    window: { width: 1100, height: 760 },
+  },
+  {
+    id: "weread",
+    name: "微信读书",
+    url: "https://weread.qq.com/",
+    category: "reading",
+    description: "在微信读书里阅读和听书",
+    icon: "https://weread.qq.com/favicon.ico",
+    window: { incognito: true },
+  },
+  {
+    id: "x",
+    name: "X",
+    url: "https://x.com/",
+    category: "social",
+    description: "关注动态与参与讨论",
+    icon: "https://abs.twimg.com/responsive-web/client-web/icon-default.522d363a.png",
+    window: { width: 1100, height: 800 },
+  },
+  {
+    id: "xiaohongshu",
+    name: "小红书",
+    url: "https://www.xiaohongshu.com/",
+    category: "social",
+    description: "看笔记、收藏和关注",
+    icon: "https://www.xiaohongshu.com/favicon.ico",
+    window: { width: 1000, height: 800 },
+  },
+];
+
+const gallery: GalleryApp[] = SEEDS.map((seed) => ({
+  id: seed.id,
+  version: 1,
+  name: { en: seed.name, "zh-Hans": seed.name },
+  url: seed.url,
+  category: seed.category,
+  description: { en: seed.description, "zh-Hans": seed.description },
+  icon: seed.icon,
+  window: seed.window ?? {},
+  injectCss: "",
+  injectJs: "",
+  platforms: [],
+}));
+
+export const mockBootstrap = (): Bootstrap => ({
+  platform: "windows",
+  appVersion: "0.1.0",
+  runtimeVersion: "3.21.0",
+  defaultSettings: DEFAULTS,
+  gallery,
+  apps: [
+    {
+      id: "mock-notion",
+      name: "Notion",
+      url: "https://app.notion.com/",
+      identifier: "com.pakeui.notion.abc123",
+      settings: { ...DEFAULTS, width: 1280, height: 820 },
+      installDir: "C:\\Users\\you\\AppData\\Local\\Programs\\Pake Apps\\Notion",
+      exePath: "C:\\Users\\you\\AppData\\Local\\Programs\\Pake Apps\\Notion\\Notion.exe",
+      iconPath: "C:\\Users\\you\\AppData\\Local\\Programs\\Pake Apps\\Notion\\pake-runtime\\icon.png",
+      recipeId: "notion",
+      recipeVersion: 1,
+      customizedFields: [],
+      runtimeVersion: "3.20.0",
+      createdAt: "2026-11-20T09:00:00+08:00",
+      updatedAt: "2026-11-20T09:00:00+08:00",
+    },
+  ],
+});
