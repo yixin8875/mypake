@@ -17,8 +17,8 @@ function mockUpdate(): UpdateInfo | null {
   if (!import.meta.env.DEV) return null;
   if (!new URLSearchParams(window.location.search).has("update")) return null;
   return {
-    version: "0.1.1",
-    currentVersion: "0.1.0",
+    version: "0.1.2",
+    currentVersion: "0.1.1",
     notes: "· 优化精选模板图标的加载速度\n· 修复导入配置时偶发的重名提示\n· 窗口尺寸输入支持直接回车确认",
     update: null,
   };
