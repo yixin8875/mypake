@@ -178,6 +178,8 @@ pub fn build_pake_json(settings: &Settings, url: &str) -> Value {
             "internal_url_regex": settings.internal_url_regex,
             "enable_find": settings.enable_find,
             "navigation_buttons": navigation_buttons,
+            "navigation_bar_style": settings.navigation_bar_style,
+            "navigation_bar_position": settings.navigation_bar_position,
             "hide_dock_icon": hide_dock_icon,
             "site_styles": true,
             "zoom": settings.zoom,
@@ -782,6 +784,22 @@ mod tests {
         settings.navigation_buttons = true;
         let on = build_pake_json(&settings, "https://example.com");
         assert_eq!(on["windows"][0]["navigation_buttons"], true);
+    }
+
+    #[test]
+    fn navigation_bar_style_and_position_reach_pake_json() {
+        let mut settings = Settings::default();
+        assert_eq!(settings.navigation_bar_style, "tab");
+        assert_eq!(settings.navigation_bar_position, "bottom_left");
+        let json = build_pake_json(&settings, "https://example.com");
+        assert_eq!(json["windows"][0]["navigation_bar_style"], "tab");
+        assert_eq!(json["windows"][0]["navigation_bar_position"], "bottom_left");
+
+        settings.navigation_bar_style = "ghost".into();
+        settings.navigation_bar_position = "top_right".into();
+        let json = build_pake_json(&settings, "https://example.com");
+        assert_eq!(json["windows"][0]["navigation_bar_style"], "ghost");
+        assert_eq!(json["windows"][0]["navigation_bar_position"], "top_right");
     }
 
     #[test]
