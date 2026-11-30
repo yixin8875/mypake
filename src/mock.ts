@@ -158,7 +158,7 @@ const gallery: GalleryApp[] = SEEDS.map((seed) => ({
 export const mockBootstrap = (): Bootstrap => ({
   platform: "windows",
   appVersion: "0.1.1",
-  runtimeVersion: "3.21.0",
+  runtimeVersion: "3.21.1",
   defaultSettings: DEFAULTS,
   prefs: DEFAULT_UI_PREFS,
   gallery,
