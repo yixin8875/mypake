@@ -20,6 +20,8 @@ pub struct Settings {
     pub start_to_tray: bool,
     pub show_system_tray: bool,
     pub navigation_buttons: bool,
+    pub navigation_bar_style: String,
+    pub navigation_bar_position: String,
     pub hide_dock_icon: bool,
     pub launch_at_login: bool,
     pub restore_last_url: bool,
@@ -64,6 +66,8 @@ impl Default for Settings {
             start_to_tray: false,
             show_system_tray: false,
             navigation_buttons: false,
+            navigation_bar_style: "tab".into(),
+            navigation_bar_position: "bottom_left".into(),
             hide_dock_icon: false,
             launch_at_login: false,
             restore_last_url: false,
@@ -93,6 +97,16 @@ impl Default for Settings {
 
 pub const CONTENT_BLOCKING_GROUPS: [&str; 4] = ["ads", "trackers", "cookies", "china"];
 
+pub const NAVIGATION_BAR_STYLES: [&str; 5] = ["tab", "hot", "ghost", "reveal", "classic"];
+
+pub const NAVIGATION_BAR_POSITIONS: [&str; 5] = [
+    "bottom_left",
+    "bottom_right",
+    "top_left",
+    "top_right",
+    "bottom_center",
+];
+
 impl Settings {
     pub fn validate(&self) -> Result<(), String> {
         if !(200.0..=10000.0).contains(&self.width) || !(200.0..=10000.0).contains(&self.height) {
@@ -108,6 +122,15 @@ impl Settings {
             if !CONTENT_BLOCKING_GROUPS.contains(&group.as_str()) {
                 return Err(format!("未知的广告过滤规则：{group}"));
             }
+        }
+        if !NAVIGATION_BAR_STYLES.contains(&self.navigation_bar_style.as_str()) {
+            return Err(format!("未知的导航条样式：{}", self.navigation_bar_style));
+        }
+        if !NAVIGATION_BAR_POSITIONS.contains(&self.navigation_bar_position.as_str()) {
+            return Err(format!(
+                "未知的导航条位置：{}",
+                self.navigation_bar_position
+            ));
         }
         if !self.proxy_url.trim().is_empty() {
             let proxy = self.proxy_url.trim();
@@ -308,6 +331,17 @@ mod tests {
     fn rejects_invalid_internal_regex() {
         let mut settings = Settings::default();
         settings.internal_url_regex = "(".into();
+        assert!(settings.validate().is_err());
+    }
+
+    #[test]
+    fn rejects_unknown_navigation_bar_style_and_position() {
+        let mut settings = Settings::default();
+        settings.navigation_bar_style = "pill".into();
+        assert!(settings.validate().is_err());
+
+        let mut settings = Settings::default();
+        settings.navigation_bar_position = "center".into();
         assert!(settings.validate().is_err());
     }
 }

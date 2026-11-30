@@ -22,7 +22,10 @@
       "force_internal_navigation": false,
       "internal_url_regex": "",
       "enable_find": false,
-      "new_window": false
+      "new_window": false,
+      "navigation_buttons": false,
+      "navigation_bar_style": "tab",
+      "navigation_bar_position": "bottom_left"
     }
   ],
   "user_agent": {

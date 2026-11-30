@@ -2,7 +2,14 @@ import { type ReactNode, useEffect, useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Check } from "lucide-react";
 import { createApp, fileUrl, isTauri, updateApp } from "../api";
-import type { AppDraft, AppRecord, Bootstrap, Settings } from "../types";
+import type {
+  AppDraft,
+  AppRecord,
+  Bootstrap,
+  NavigationBarPosition,
+  NavigationBarStyle,
+  Settings,
+} from "../types";
 import { SIZE_PRESETS } from "../types";
 import { GALLERY_ICONS } from "../lib/gallery-icons";
 import {
@@ -14,6 +21,7 @@ import {
   SwitchRow,
   type ToastKind,
 } from "./Common";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -57,6 +65,31 @@ const BLOCKING_GROUPS = [
   { id: "china", title: "中文网站广告", desc: "补充中文网站的拦截规则" },
 ];
 
+const NAV_BAR_STYLES: { id: NavigationBarStyle; label: string; desc: string }[] = [
+  { id: "tab", label: "微签", desc: "静止时只剩一根 5px 细签，指针靠近才展开" },
+  { id: "hot", label: "无痕", desc: "静止时完全不可见，指针进入角落热区才出现" },
+  { id: "ghost", label: "幽灵", desc: "图标常驻但很淡，按页面深浅自动切换墨色或白色" },
+  { id: "reveal", label: "浮现", desc: "平时隐藏，每次跳转后出现 2.4 秒再淡出" },
+  { id: "classic", label: "经典", desc: "原来的深色浮动条，始终显示" },
+];
+
+const NAV_POSITION_META: Record<NavigationBarPosition, { label: string; dot: string }> = {
+  top_left: { label: "左上", dot: "left-1 top-1" },
+  top_right: { label: "右上", dot: "right-1 top-1" },
+  bottom_left: { label: "左下", dot: "bottom-1 left-1" },
+  bottom_center: { label: "底部", dot: "bottom-1 left-1/2 -translate-x-1/2" },
+  bottom_right: { label: "右下", dot: "bottom-1 right-1" },
+};
+
+const NAV_POSITION_CELLS: (NavigationBarPosition | null)[] = [
+  "top_left",
+  null,
+  "top_right",
+  "bottom_left",
+  "bottom_center",
+  "bottom_right",
+];
+
 export function AppEditor({
   boot,
   initial,
@@ -75,6 +108,9 @@ export function AppEditor({
   const [conflict, setConflict] = useState(false);
   const record = initial.record;
   const mac = boot.platform === "macos";
+  const navStyle =
+    NAV_BAR_STYLES.find((item) => item.id === draft.settings.navigationBarStyle) ??
+    NAV_BAR_STYLES[0];
 
   useEffect(() => {
     const snapshot = (value: AppDraft) =>
@@ -437,11 +473,84 @@ export function AppEditor({
           desc={
             mac
               ? "在标题栏显示前进 / 后退按钮"
-              : "在页面左下角浮动显示返回、前进和回到首页按钮"
+              : "在页面边缘显示返回、前进和回到首页按钮"
           }
           onChange={(value) => updateSetting("navigationButtons", value)}
           title="显示导航条"
         />
+        {!mac && draft.settings.navigationButtons ? (
+          <>
+            <div className="px-4 py-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-sm text-foreground">导航条样式</span>
+                <Select
+                  onValueChange={(value) => {
+                    const next = NAV_BAR_STYLES.find((item) => item.label === value);
+                    if (next) updateSetting("navigationBarStyle", next.id);
+                  }}
+                  value={navStyle.label}
+                >
+                  <SelectTrigger
+                    aria-label="导航条样式"
+                    className="h-9 w-32 min-w-0 bg-card sm:h-9"
+                    size="default"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectPopup>
+                    {NAV_BAR_STYLES.map((item) => (
+                      <SelectItem key={item.id} value={item.label}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectPopup>
+                </Select>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">{navStyle.desc}</p>
+            </div>
+            <div className="px-4 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-foreground">显示位置</span>
+                <span className="text-xs text-muted-foreground">距离页边 14px</span>
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {NAV_POSITION_CELLS.map((id, index) =>
+                  id ? (
+                    <button
+                      aria-pressed={draft.settings.navigationBarPosition === id}
+                      className={cn(
+                        "flex flex-col items-center gap-1.5 rounded-lg border p-2 transition-colors",
+                        draft.settings.navigationBarPosition === id
+                          ? "border-emerald-600 bg-emerald-600/[0.06] text-foreground"
+                          : "border-border bg-card text-muted-foreground hover:bg-accent/30",
+                      )}
+                      key={id}
+                      onClick={() => updateSetting("navigationBarPosition", id)}
+                      type="button"
+                    >
+                      <span className="relative h-7 w-11 rounded-[5px] border border-border/80 bg-background">
+                        <span
+                          className={cn(
+                            "absolute size-1.5 rounded-[1px]",
+                            draft.settings.navigationBarPosition === id
+                              ? "bg-emerald-600"
+                              : "bg-foreground/35",
+                            NAV_POSITION_META[id].dot,
+                          )}
+                        />
+                      </span>
+                      <span className="text-[11px] leading-4">
+                        {NAV_POSITION_META[id].label}
+                      </span>
+                    </button>
+                  ) : (
+                    <div key={`gap-${index}`} />
+                  ),
+                )}
+              </div>
+            </div>
+          </>
+        ) : null}
         {mac ? (
           <>
             <SwitchRow

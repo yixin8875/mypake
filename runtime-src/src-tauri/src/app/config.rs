@@ -45,6 +45,18 @@ pub struct WindowConfig {
     /// traffic lights. Off unless the app asks for them.
     #[serde(default)]
     pub navigation_buttons: bool,
+    /// How the injected Back / Forward / Home bar reveals itself:
+    /// `tab` (a hairline tab at rest), `hot` (invisible hot corner), `ghost`
+    /// (faint icons always shown), `reveal` (after a navigation), or
+    /// `classic` (the original dark pill). Unknown values fall back to `tab`
+    /// in `nav_bar.js`.
+    #[serde(default = "default_navigation_bar_style")]
+    pub navigation_bar_style: String,
+    /// Where the bar sits: `bottom_left`, `bottom_right`, `top_left`,
+    /// `top_right`, or `bottom_center`. Unknown values fall back to
+    /// `bottom_left` in `nav_bar.js`.
+    #[serde(default = "default_navigation_bar_position")]
+    pub navigation_bar_position: String,
     /// macOS only: no Dock icon, the app lives in its menu bar icon, as a
     /// music player left playing does (a user's request, 2026-11-22). It
     /// needs that icon to come back, so it holds only with the tray on.
@@ -69,6 +81,14 @@ pub struct WindowConfig {
 
 fn default_zoom() -> u32 {
     100
+}
+
+fn default_navigation_bar_style() -> String {
+    "tab".to_string()
+}
+
+fn default_navigation_bar_position() -> String {
+    "bottom_left".to_string()
 }
 
 fn default_restore_last_url() -> bool {

@@ -1,3 +1,12 @@
+export type NavigationBarStyle = "tab" | "hot" | "ghost" | "reveal" | "classic";
+
+export type NavigationBarPosition =
+  | "bottom_left"
+  | "bottom_right"
+  | "top_left"
+  | "top_right"
+  | "bottom_center";
+
 export interface Settings {
   width: number;
   height: number;
@@ -14,6 +23,8 @@ export interface Settings {
   startToTray: boolean;
   showSystemTray: boolean;
   navigationButtons: boolean;
+  navigationBarStyle: NavigationBarStyle;
+  navigationBarPosition: NavigationBarPosition;
   hideDockIcon: boolean;
   launchAtLogin: boolean;
   restoreLastUrl: boolean;

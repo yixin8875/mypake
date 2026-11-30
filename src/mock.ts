@@ -16,6 +16,8 @@ const DEFAULTS: Settings = {
   startToTray: false,
   showSystemTray: false,
   navigationButtons: false,
+  navigationBarStyle: "tab",
+  navigationBarPosition: "bottom_left",
   hideDockIcon: false,
   launchAtLogin: false,
   restoreLastUrl: false,
